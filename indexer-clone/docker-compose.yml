@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7
+    container_name: redis_indexer
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: ./api/dockerfile
+    container_name: indexer_api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+    environment:
+      REDIS_HOST: redis
+
+  workers:
+    build:
+      context: ./workers
+      dockerfile: dockerfile
+    container_name: indexer_workers
+    depends_on:
+      - redis
+    environment:
+      REDIS_HOST: redis
+      GOOGLE_API_KEY: "YOUR_GOOGLE_API_KEY_HERE"
+

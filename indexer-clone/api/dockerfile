@@ -1,0 +1,26 @@
+FROM node:21
+
+# Set working directory inside container
+WORKDIR /app
+
+# Copy package.json first
+COPY api/package*.json ./
+
+# Install dependencies
+RUN npm install --legacy-peer-deps
+
+# Copy backend code
+COPY api/ ./ 
+
+# Copy queue folder
+COPY queue ./queue/
+
+# Copy frontend
+COPY frontend ./frontend/
+
+# Expose port
+EXPOSE 3000
+
+# Start server
+CMD ["node", "server.js"]
+

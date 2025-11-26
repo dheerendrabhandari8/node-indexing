@@ -1,0 +1,24 @@
+# Use Node.js 18
+FROM node:21
+
+# Set working directory inside container
+WORKDIR /app
+
+# Copy package.json and package-lock.json first
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy all backend code
+COPY . .
+
+# Copy frontend (adjust relative path)
+#COPY ../frontend ./frontend
+#
+# Expose port
+EXPOSE 3000
+
+# Start server
+CMD ["node", "server.js"]
+
